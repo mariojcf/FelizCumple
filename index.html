@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Feliz Cumpleaños</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: cursive;
+    background: linear-gradient(135deg, #ffb6c1, #ffd700, #87cefa);
+    text-align: center;
+    color: white;
+}
+
+/* Título */
+h1 {
+    margin-top: 30px;
+    font-size: 2.5em;
+    text-shadow: 2px 2px 5px black;
+}
+
+/* Tarjeta */
+.card {
+    width: 85%;
+    margin: auto;
+    margin-top: 20px;
+    padding: 20px;
+    border-radius: 20px;
+    background: rgba(0,0,0,0.3);
+}
+
+/* Botón */
+button {
+    margin-top: 25px;
+    padding: 15px 25px;
+    font-size: 18px;
+    border: none;
+    border-radius: 12px;
+    background-color: #ff4d88;
+    color: white;
+    cursor: pointer;
+}
+
+/* Ventana sorpresa */
+#sorpresa {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) scale(0);
+    background: white;
+    color: black;
+    padding: 30px;
+    border-radius: 20px;
+    font-size: 20px;
+    box-shadow: 0px 0px 20px black;
+    transition: 0.5s;
+    z-index: 1000;
+}
+
+#sorpresa.mostrar {
+    transform: translate(-50%, -50%) scale(1);
+}
+
+/* Fondo oscuro */
+#fondo {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.5);
+    display: none;
+    z-index: 999;
+}
+</style>
+</head>
+
+<body>
+
+<h1>🎉 ¡Feliz Cumpleaños! 🎉</h1>
+
+<div class="card">
+<p>
+¡ Feliz cumpleaños, Alejandra y Mercy! 🎂✨ <br><br>
+Espero que pasen un día increíble rodeadas de mucho amor 
+(y de muchos regalos por duplicado) 🎁🎁 <br><br>
+Les deseo un año lleno de risas, salud y que sigan tan unidas como siempre. <br><br>
+Gracias por dejarme ser parte de la familia 💖
+</p>
+
+<button onclick="mostrarSorpresa()">🎁 Abrir Sorpresa</button>
+</div>
+
+<div id="fondo" onclick="cerrarSorpresa()"></div>
+
+<div id="sorpresa">
+🎉🎂 Que la pasen súper bien Alejandra y Mercy 🎂🎉
+<br><br>
+💖 Con cariño 💖
+<br><br>
+<button onclick="cerrarSorpresa()">Cerrar</button>
+</div>
+
+<script>
+function mostrarSorpresa() {
+    document.getElementById("sorpresa").classList.add("mostrar");
+    document.getElementById("fondo").style.display = "block";
+}
+
+function cerrarSorpresa() {
+    document.getElementById("sorpresa").classList.remove("mostrar");
+    document.getElementById("fondo").style.display = "none";
+}
+</script>
+
+</body>
+</html>
